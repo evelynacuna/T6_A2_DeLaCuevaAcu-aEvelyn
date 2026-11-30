@@ -1,16 +1,22 @@
+import java.util.Arrays;
 import java.util.Random;
 import java.util.Scanner;
 
 class AlgoritmosDeBusqueda {
 
 	private int divisiones = 0;
+	private int recorridos = 0;
 
+	
 	public int busquedaBinaria(int[] arr, int datoBuscado) {
 		int inicio = 0;
 		int tamFinal = arr.length - 1;
 		int medio;
+		this.divisiones = 0;
+		this.recorridos = 0;
 
 		while (inicio <= tamFinal) {
+			recorridos++;
 			medio = (inicio + tamFinal) / 2;
 			divisiones++;
 			if (arr[medio] == datoBuscado) {
@@ -28,9 +34,14 @@ class AlgoritmosDeBusqueda {
 	public int getDivisiones() {
 		return divisiones;
 	}
+	public int getRecorridos() {
+		return recorridos;
+	}
 
 	public int busquedaFuncionesHash(int[] array, int dataFind) {
 		int tamaño = array.length;
+		this.divisiones = 0;
+		this.recorridos = 0;
 
 		int capacidad = tamaño * 2 + 1;
 		int[] tablaHash = new int[capacidad];
@@ -56,19 +67,24 @@ class AlgoritmosDeBusqueda {
 				posiciones[posicion] = i;
 			}
 		}
-		int posicion = dataFind%capacidad;
+		int posicion = dataFind % capacidad;
 		int inicio = posicion;
-		
-		while(tablaHash[posicion] != -1) {
-			if(tablaHash[posicion] == dataFind) {
+
+		while (tablaHash[posicion] != -1) {
+			recorridos++;
+			
+			divisiones++;
+			if (tablaHash[posicion] == dataFind) {
 				return posiciones[posicion];
 			}
-			posicion = (posicion +1)%capacidad;
-			
-			if(posicion == inicio) {
+			posicion = (posicion + 1) % capacidad;
+			divisiones++;
+
+			if (posicion == inicio) {
 				break;
 			}
 		}
+		divisiones++;
 		return -1;
 	}
 }
@@ -76,50 +92,69 @@ class AlgoritmosDeBusqueda {
 public class PruebaAlgoritmosDeBusqueda {
 
 	public static void main(String[] args) {
-		Scanner sc = new Scanner (System.in);
-Random rm = new Random();
-		
-		int[] arr1 = new int [100];
-		
-		for(int i =0; i<arr1.length;i++) {
+		Scanner sc = new Scanner(System.in);
+		Random rm = new Random();
+
+		int[] arr1 = new int[100];
+
+		for (int i = 0; i < arr1.length; i++) {
 			int n = rm.nextInt(100);
-			n += arr1[i];
+			arr1[i] += n;
 		}
+
 		
+
 		AlgoritmosDeBusqueda ab = new AlgoritmosDeBusqueda();
-		
+
 		String opcion;
-		
+
 		do {
-			System.out.println("===== MENU DE ALGORITMOS DE BUSQUEDA =====");
+			System.out.println("\n===== MENU DE ALGORITMOS DE BUSQUEDA =====");
 			System.out.println("1. Busqueda Binaria");
 			System.out.println("2. Busqueda por Funciones Hash");
+			System.out.println("3. Salir de el programa");
 			System.out.print("Elije una opcion: ");
 			opcion = sc.nextLine();
-			
-			switch(opcion) {
-			case "1": 
-				System.out.println("==== BUSQUEDA BINARIA ====");
-	
-		long tInicio = System.nanoTime();
-		int pos = ab.busquedaBinaria(arr1, 12);
-		System.out.println("La posicion del dato 3 es: " + pos);
-		long tFin = System.nanoTime();
-		System.out.println("El tiempo de ejecucion: " + (tFin - tInicio) + " Nanosegundos");
-		System.out.println("La cantidad de divisiones es: " + ab.getDivisiones());
-				break;
-				
-			case "2": 
 
-				System.out.println("----- BUSQUEDA POR FUNCIONES HASH -----");
-				tInicio = System.nanoTime();
-				int posHash = ab.busquedaFuncionesHash(arr1, 55);
-				tFin = System.nanoTime();
-				System.out.println("Numero encontrado en las posicion: " + posHash);
-				System.out.println("Tiempo de ejecucion del algoritmo: " + (tFin - tInicio) + " Nanosegundos");
+			switch (opcion) {
+			case "1":
+				System.out.println("\n==== BUSQUEDA BINARIA ====");
+				Arrays.sort(arr1);
+				long tInicio = System.nanoTime();
+				System.out.print("Ingresa el numero que desesas buscar: ");
+				byte num = sc.nextByte();
+				int pos = ab.busquedaBinaria(arr1, num);
+				System.out.println("La posicion del dato " + num + " es: " + pos);
+				long tFin = System.nanoTime();
+				System.out.println("El tiempo de ejecucion: " + (tFin - tInicio) + " Nanosegundos");
+				System.out.println("La cantidad de divisiones es: " + ab.getDivisiones());
+				System.out.println("La cantidad de recorridos es: " + ab.getRecorridos());
+				sc.nextLine();
 				break;
+
+			case "2":
+
+				System.out.println("\n----- BUSQUEDA POR FUNCIONES HASH -----");
+				tInicio = System.nanoTime();
+				System.out.print("Ingresa el numero que deseas buscar: ");
+				byte num2 = sc.nextByte();
+				int posHash = ab.busquedaFuncionesHash(arr1, num2);
+				tFin = System.nanoTime();
+				System.out.println("Numero " + num2 + " encontrado en las posicion: " + posHash);
+				System.out.println("Tiempo de ejecucion del algoritmo: " + (tFin - tInicio) + " Nanosegundos");
+				System.out.println("La cantidad de recorridos es: " + ab.getRecorridos());
+				System.out.println("La cantidad de divisiones es: " + ab.getDivisiones());
+				sc.nextLine();
+				break;
+
+			case "3":
+				System.out.println("Saliendo del progama.....");
+				break;
+
+			default:
+				System.out.println("Opcion no valida. Intenta otra vez!");
 			}
-		}while (opcion != "2");
+		} while (opcion != "3");
 
 	}
 
