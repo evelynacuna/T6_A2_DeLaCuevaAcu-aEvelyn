@@ -98,15 +98,7 @@ Random rm = new Random();
 			
 			switch(opcion) {
 			case "1": 
-				
-				break;
-				
-			case "2": 
-				break;
-			}
-		}while (opcion != "2");
-
-		System.out.println("==== BUSQUEDA BINARIA ====");
+				System.out.println("==== BUSQUEDA BINARIA ====");
 		AlgoritmosDeBusqueda ab = new AlgoritmosDeBusqueda();
 		long tInicio = System.nanoTime();
 		int pos = ab.busquedaBinaria(arr1, 12);
@@ -114,13 +106,13 @@ Random rm = new Random();
 		long tFin = System.nanoTime();
 		System.out.println("El tiempo de ejecucion: " + (tFin - tInicio) + " Nanosegundos");
 		System.out.println("La cantidad de divisiones es: " + ab.getDivisiones());
+				break;
+				
+			case "2": 
+				break;
+			}
+		}while (opcion != "2");
 
-		System.out.println("----- BUSQUEDA POR FUNCIONES HASH -----");
-		tInicio = System.nanoTime();
-		int posHash = ab.busquedaFuncionesHash(arr1, 55);
-		tFin = System.nanoTime();
-		System.out.println("Numero encontrado en las posicion: " + posHash);
-		System.out.println("Tiempo de ejecucion del algoritmo: " + (tFin - tInicio) + " Nanosegundos");
 	}
 
 }
