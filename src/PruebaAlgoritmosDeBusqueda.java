@@ -1,3 +1,6 @@
+import java.util.Random;
+import java.util.Scanner;
+
 class AlgoritmosDeBusqueda {
 
 	private int divisiones = 0;
@@ -73,22 +76,48 @@ class AlgoritmosDeBusqueda {
 public class PruebaAlgoritmosDeBusqueda {
 
 	public static void main(String[] args) {
-
-		int[] datos = { 3, 5, 7, 11, 12, 16, 22, 33, 44, 55 };
+		Scanner sc = new Scanner (System.in);
+Random rm = new Random();
+		
+		int[] arr1 = new int [100];
+		
+		for(int i =0; i<arr1.length;i++) {
+			int n = rm.nextInt(100);
+			n += arr1[i];
+		}
+		
+		
+		String opcion;
+		
+		do {
+			System.out.println("===== MENU DE ALGORITMOS DE BUSQUEDA =====");
+			System.out.println("1. Busqueda Binaria");
+			System.out.println("2. Busqueda por Funciones Hash");
+			System.out.print("Elije una opcion: ");
+			opcion = sc.nextLine();
+			
+			switch(opcion) {
+			case "1": 
+				
+				break;
+				
+			case "2": 
+				break;
+			}
+		}while (opcion != "2");
 
 		System.out.println("==== BUSQUEDA BINARIA ====");
 		AlgoritmosDeBusqueda ab = new AlgoritmosDeBusqueda();
 		long tInicio = System.nanoTime();
-		int pos = ab.busquedaBinaria(datos, 12);
+		int pos = ab.busquedaBinaria(arr1, 12);
 		System.out.println("La posicion del dato 3 es: " + pos);
 		long tFin = System.nanoTime();
 		System.out.println("El tiempo de ejecucion: " + (tFin - tInicio) + " Nanosegundos");
 		System.out.println("La cantidad de divisiones es: " + ab.getDivisiones());
 
 		System.out.println("----- BUSQUEDA POR FUNCIONES HASH -----");
-		int[] arr = { 3, 5, 7, 11, 12, 16, 22, 33, 44, 55 };
 		tInicio = System.nanoTime();
-		int posHash = ab.busquedaFuncionesHash(arr, 55);
+		int posHash = ab.busquedaFuncionesHash(arr1, 55);
 		tFin = System.nanoTime();
 		System.out.println("Numero encontrado en las posicion: " + posHash);
 		System.out.println("Tiempo de ejecucion del algoritmo: " + (tFin - tInicio) + " Nanosegundos");
