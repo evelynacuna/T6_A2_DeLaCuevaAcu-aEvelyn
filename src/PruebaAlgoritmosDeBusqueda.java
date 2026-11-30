@@ -86,6 +86,7 @@ Random rm = new Random();
 			n += arr1[i];
 		}
 		
+		AlgoritmosDeBusqueda ab = new AlgoritmosDeBusqueda();
 		
 		String opcion;
 		
@@ -99,7 +100,7 @@ Random rm = new Random();
 			switch(opcion) {
 			case "1": 
 				System.out.println("==== BUSQUEDA BINARIA ====");
-		AlgoritmosDeBusqueda ab = new AlgoritmosDeBusqueda();
+	
 		long tInicio = System.nanoTime();
 		int pos = ab.busquedaBinaria(arr1, 12);
 		System.out.println("La posicion del dato 3 es: " + pos);
@@ -109,6 +110,13 @@ Random rm = new Random();
 				break;
 				
 			case "2": 
+
+				System.out.println("----- BUSQUEDA POR FUNCIONES HASH -----");
+				tInicio = System.nanoTime();
+				int posHash = ab.busquedaFuncionesHash(arr1, 55);
+				tFin = System.nanoTime();
+				System.out.println("Numero encontrado en las posicion: " + posHash);
+				System.out.println("Tiempo de ejecucion del algoritmo: " + (tFin - tInicio) + " Nanosegundos");
 				break;
 			}
 		}while (opcion != "2");
